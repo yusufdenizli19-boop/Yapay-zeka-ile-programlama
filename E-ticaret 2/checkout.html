@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ödeme - Enucuzpc</title>
+    <style>
+        :root {
+            --bg-main: #121212;
+            --bg-card: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-muted: #aaaaaa;
+            --primary: #00FF66;
+            --primary-hover: #00cc52;
+            --accent-red: #ff4d4d;
+            --border-color: #333333;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+        header {
+            background-color: var(--bg-card);
+            border-bottom: 2px solid var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+        .sepet-link {
+            background-color: var(--primary);
+            color: var(--bg-main) !important;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .sepet-link:hover {
+            background-color: var(--primary-hover);
+        }
+        .btn {
+            background-color: var(--primary);
+            color: var(--bg-main);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.2s;
+        }
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        @media(min-width: 992px) {
+            .checkout-grid {
+                grid-template-columns: 3fr 2fr;
+            }
+        }
+        .form-section, .summary-section {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 2rem;
+        }
+        .section-title {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+        .error-text {
+            color: var(--accent-red);
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        /* 3D Kredi Kartı Tasarımı */
+        .credit-card-container {
+            perspective: 1000px;
+            width: 100%;
+            max-width: 360px;
+            height: 210px;
+            margin: 0 auto 2rem auto;
+        }
+        .credit-card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+        .credit-card.flipped {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            border: 1px solid var(--border-color);
+        }
+        .card-front {
+            background: linear-gradient(135deg, #2c3e50, #1a252f);
+            color: #fff;
+        }
+        .card-back {
+            background: linear-gradient(135deg, #1a252f, #2c3e50);
+            color: #fff;
+            transform: rotateY(180deg);
+        }
+        .card-chip {
+            width: 45px;
+            height: 35px;
+            background: linear-gradient(135deg, #ffe066, #f59f00);
+            border-radius: 4px;
+        }
+        .card-number {
+            font-size: 1.25rem;
+            letter-spacing: 2px;
+            font-family: monospace;
+        }
+        .card-info-row {
+            display: flex;
+            justify-content: space-between;
+        }
+        .card-label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+        .card-value {
+            font-size: 0.95rem;
+            font-family: monospace;
+        }
+        .card-stripe {
+            background-color: #000;
+            height: 40px;
+            margin: 0 -20px;
+        }
+        .card-cvv-strip {
+            background-color: #fff;
+            color: #000;
+            padding: 5px 10px;
+            text-align: right;
+            font-family: monospace;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+        .summary-row.total {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: bold;
+            border-top: 1px solid var(--border-color);
+            padding-top: 0.75rem;
+            margin-top: 0.75rem;
+        }
+        .success-receipt {
+            background-color: var(--bg-card);
+            border: 1px solid var(--primary);
+            border-radius: 6px;
+            padding: 2.5rem;
+            text-align: center;
+        }
+        footer {
+            background-color: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">⚡ Enucuzpc</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="contact.html">İletişim</a></li>
+                <li><a href="#" class="sepet-link">🛒 Sepetim (<span id="sepet-sayac">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container" id="main-container">
+        <!-- Dinamik içerik veya form -->
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Enucuzpc. Tüm hakları saklıdır. Bilgisayar ve Donanım Dünyası.</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        let siparisTamamlandiMi = false;
+
+        function kontrolEtVeYukle() {
+            const sepet = window.sepetiGetir();
+            if (sepet.length === 0 && !siparisTamamlandiMi) {
+                window.location.href = 'cart.html';
+                return;
+            }
+
+            if (siparisTamamlandiMi) return;
+
+            const ozet = window.sepetOzetiHesapla();
+            const container = document.getElementById('main-container');
+
+            container.innerHTML = `
+                <h1 style="margin-bottom: 2rem; color: var(--primary);">Ödeme ve Sipariş</h1>
+                
+                <div class="checkout-grid">
+                    <div class="form-section">
+                        <div class="section-title">Teslimat Bilgileri</div>
+                        <form id="checkout-form" onsubmit="siparisiOnayla(event)">
+                            <div class="form-group">
+                                <label>Ad Soyad</label>
+                                <input type="text" id="adsoyad" required placeholder="Ahmet Yılmaz">
+                                <div class="error-text" id="err-adsoyad">Lütfen ad soyad giriniz.</div>
+                            </div>
+                            <div class="form-group">
+                                <label>Telefon (05XXXXXXXXX)</label>
+                                <input type="text" id="telefon" required placeholder="05554443322" maxlength="11">
+                                <div class="error-text" id="err-telefon">Geçerli bir telefon numarası giriniz (05... formatında).</div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>İl</label>
+                                    <input type="text" id="il" required placeholder="İstanbul">
+                                </div>
+                                <div class="form-group">
+                                    <label>İlçe</label>
+                                    <input type="text" id="ilce" required placeholder="Kadıköy">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Açık Adres</label>
+                                <textarea id="adres" rows="3" required placeholder="Mahalle, Cadde, No, Daire"></textarea>
+                            </div>
+
+                            <div class="section-title" style="margin-top: 2rem;">Ödeme Bilgileri (Simülasyon)</div>
+                            
+                            <!-- 3D Kredi Kartı Önizleme -->
+                            <div class="credit-card-container">
+                                <div class="credit-card" id="credit-card">
+                                    <div class="card-front">
+                                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                                            <div class="card-chip"></div>
+                                            <span style="font-weight: bold; font-style: italic;">ENUCUZCARD</span>
+                                        </div>
+                                        <div class="card-number" id="preview-number">#### #### #### ####</div>
+                                        <div class="card-info-row">
+                                            <div>
+                                                <div class="card-label">Kart Sahibi</div>
+                                                <div class="card-value" id="preview-holder">AD SOYAD</div>
+                                            </div>
+                                            <div>
+                                                <div class="card-label">Son Kul.</div>
+                                                <div class="card-value" id="preview-expire">AA/YY</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-back">
+                                        <div class="card-stripe"></div>
+                                        <div style="margin-top: 10px;">
+                                            <div class="card-label" style="text-align: right; margin-bottom: 4px;">CVV</div>
+                                            <div class="card-cvv-strip" id="preview-cvv">###</div>
+                                        </div>
+                                        <div style="font-size: 0.7rem; color: var(--text-muted); text-align: center;">Bu kart tamamen sanal simülasyon amaçlıdır. Gerçek çekim yapılmaz.</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Kart Numarası</label>
+                                <input type="text" id="kart-no" required placeholder="1234 5678 9012 3456" maxlength="19">
+                                <div class="error-text" id="err-kart">16 haneli kart numarası giriniz.</div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Son Kullanma Tarihi (AA/YY)</label>
+                                    <input type="text" id="skt" required placeholder="12/25" maxlength="5">
+                                    <div class="error-text" id="err-skt">Geçerli ve ileri bir tarih giriniz (AA/YY).</div>
+                                </div>
+                                <div class="form-group">
+                                    <label>CVV</label>
+                                    <input type="password" id="cvv" required placeholder="123" maxlength="3" onfocus="kartCevir(true)" onblur="kartCevir(false)">
+                                    <div class="error-text" id="err-cvv">3 haneli CVV giriniz.</div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn" style="width: 100%; margin-top: 1rem; padding: 1rem; font-size: 1.1rem;">Siparişi Onayla</button>
+                        </form>
+                    </div>
+
+                    <div class="summary-section">
+                        <div class="section-title">Sipariş Özeti</div>
+                        <div id="urun-listesi-ozet" style="margin-bottom: 1.5rem; max-height: 200px; overflow-y: auto;">
+                            ${sepet.map(i => `<div style="display:flex; justify-content:space-between; font-size:0.9rem; margin-bottom:0.5rem; color:var(--text-muted);"><span>${i.ad} (${i.adet}x)</span><span>${window.paraBicimle(i.fiyat * i.adet)}</span></div>`).join('')}
+                        </div>
+                        <div class="summary-row">
+                            <span>Ara Toplam</span>
+                            <span>${window.paraBicimle(ozet.araToplam)}</span>
+                        </div>
+                        <div class="summary-row" style="${ozet.indirim > 0 ? '' : 'display:none;'}">
+                            <span>İndirim</span>
+                            <span style="color: var(--accent-red);">- ${window.paraBicimle(ozet.indirim)}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Kargo</span>
+                            <span>${ozet.kargo === 0 ? '<b style="color:var(--primary);">Ücretsiz</b>' : window.paraBicimle(ozet.kargo)}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>KDV (%20)</span>
+                            <span>${window.paraBicimle(ozet.kdv)}</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Genel Toplam</span>
+                            <span>${window.paraBicimle(ozet.genelToplam)}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            setupCardListeners();
+        }
+
+        function setupCardListeners() {
+            const inputNo = document.getElementById('kart-no');
+            const inputHolder = document.getElementById('adsoyad');
+            const inputExpire = document.getElementById('skt');
+            const inputCvv = document.getElementById('cvv');
+
+            inputNo.addEventListener('input', (e) => {
+                let val = e.target.value.replace(/\D/g, '').substring(0, 16);
+                let formatted = val.match(/.{1,4}/g)?.join(' ') || '';
+                e.target.value = formatted;
+                document.getElementById('preview-number').textContent = formatted || '#### #### #### ####';
+            });
+
+            inputHolder.addEventListener('input', (e) => {
+                document.getElementById('preview-holder').textContent = e.target.value.toUpperCase() || 'AD SOYAD';
+            });
+
+            inputExpire.addEventListener('input', (e) => {
+                let val = e.target.value.replace(/\D/g, '').substring(0, 4);
+                if (val.length >= 3) {
+                    val = val.substring(0, 2) + '/' + val.substring(2);
+                }
+                e.target.value = val;
+                document.getElementById('preview-expire').textContent = val || 'AA/YY';
+            });
+
+            inputCvv.addEventListener('input', (e) => {
+                let val = e.target.value.replace(/\D/g, '').substring(0, 3);
+                e.target.value = val;
+                document.getElementById('preview-cvv').textContent = val || '###';
+            });
+        }
+
+        function kartCevir(arkaMi) {
+            const card = document.getElementById('credit-card');
+            if (arkaMi) {
+                card.classList.add('flipped');
+            } else {
+                card.classList.remove('flipped');
+            }
+        }
+
+        function siparisiOnayla(e) {
+            e.preventDefault();
+
+            // Validasyonlar
+            const telefonVal = document.getElementById('telefon').value.replace(/\D/g, '');
+            const telRegex = /^05\d{9}$/;
+            const errTel = document.getElementById('err-telefon');
+            if (!telRegex.test(telefonVal)) {
+                errTel.style.display = 'block';
+                return;
+            } else {
+                errTel.style.display = 'none';
+            }
+
+            const kartNoVal = document.getElementById('kart-no').value.replace(/\D/g, '');
+            const errKart = document.getElementById('err-kart');
+            if (kartNoVal.length !== 16) {
+                errKart.style.display = 'block';
+                return;
+            } else {
+                errKart.style.display = 'none';
+            }
+
+            const sktVal = document.getElementById('skt').value;
+            const errSkt = document.getElementById('err-skt');
+            const sktRegex = /^(0[1-9]|1[0-2])\/\d{2}$/;
+            if (!sktRegex.test(sktVal)) {
+                errSkt.style.display = 'block';
+                return;
+            } else {
+                // Geçmiş tarih kontrolü
+                const [ay, yil] = sktVal.split('/').map(Number);
+                const simdi = new Date();
+                const simdiAy = simdi.getMonth() + 1;
+                const simdiYil = simdi.getFullYear() % 100;
+                if (yil < simdiYil || (yil === simdiYil && ay < simdiAy)) {
+                    errSkt.style.display = 'block';
+                    return;
+                }
+                errSkt.style.display = 'none';
+            }
+
+            const cvvVal = document.getElementById('cvv').value;
+            const errCvv = document.getElementById('err-cvv');
+            if (cvvVal.length !== 3) {
+                errCvv.style.display = 'block';
+                return;
+            } else {
+                errCvv.style.display = 'none';
+            }
+
+            // Sipariş Verilerini Al ve İşle
+            siparisTamamlandiMi = true;
+            const sepetSnapshot = window.sepetiGetir();
+            const ozetSnapshot = window.sepetOzetiHesapla();
+            const adSoyad = document.getElementById('adsoyad').value;
+            const telefon = document.getElementById('telefon').value;
+            const adres = document.getElementById('adres').value;
+            const il = document.getElementById('il').value;
+            const ilce = document.getElementById('ilce').value;
+            const son4Kart = kartNoVal.slice(-4);
+
+            const yilStr = new Date().getFullYear();
+            const rastgeleNo = Math.floor(1000 + Math.random() * 9000);
+            const siparisNo = `#SP-${yilStr}-${rastgeleNo}`;
+
+            // Sepeti Temizle
+            window.sepetiTemizle();
+
+            // Fişi Göster
+            const container = document.getElementById('main-container');
+            container.innerHTML = `
+                <div class="success-receipt">
+                    <h1 style="color: var(--primary); margin-bottom: 1rem;">Siparişiniz Başarıyla Alındı!</h1>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Teşekkür ederiz. Siparişiniz başarıyla oluşturulmuş ve işleme alınmıştır.</p>
+                    
+                    <div style="background-color: var(--bg-main); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 6px; text-align: left; max-width: 600px; margin: 0 auto 2rem auto;">
+                        <p style="margin-bottom: 0.5rem;"><b>Sipariş Numarası:</b> <span style="color: var(--primary);">${siparisNo}</span></p>
+                        <p style="margin-bottom: 0.5rem;"><b>Teslimat Alıcısı:</b> ${adSoyad} (${telefon})</p>
+                        <p style="margin-bottom: 1rem;"><b>Teslimat Adresi:</b> ${adres} / ${ilce} / ${il}</p>
+                        <p style="margin-bottom: 1rem;"><b>Ödeme Yöntemi:</b> Kredi Kartı (Biten Son 4 Hane: **** ${son4Kart})</p>
+                        
+                        <div style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: 1rem;">
+                            <div style="font-weight: bold; margin-bottom: 0.5rem;">Ürünler:</div>
+                            ${sepetSnapshot.map(i => `<div style="display:flex; justify-content:space-between; font-size:0.9rem; color:var(--text-muted); margin-bottom:0.25rem;"><span>${i.ad} x ${i.adet}</span><span>${window.paraBicimle(i.fiyat * i.adet)}</span></div>`).join('')}
+                        </div>
+
+                        <div style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: 1rem;">
+                            <div style="display:flex; justify-content:space-between; font-size:0.9rem; color:var(--text-muted);"><span>Ara Toplam</span><span>${window.paraBicimle(ozetSnapshot.araToplam)}</span></div>
+                            ${ozetSnapshot.indirim > 0 ? `<div style="display:flex; justify-content:space-between; font-size:0.9rem; color:var(--accent-red);"><span>İndirim</span><span>- ${window.paraBicimle(ozetSnapshot.indirim)}</span></div>` : ''}
+                            <div style="display:flex; justify-content:space-between; font-size:0.9rem; color:var(--text-muted);"><span>Kargo</span><span>${ozetSnapshot.kargo === 0 ? 'Ücretsiz' : window.paraBicimle(ozetSnapshot.kargo)}</span></div>
+                            <div style="display:flex; justify-content:space-between; font-size:0.9rem; color:var(--text-muted);"><span>KDV (%20)</span><span>${window.paraBicimle(ozetSnapshot.kdv)}</span></div>
+                            <div style="display:flex; justify-content:space-between; font-size:1.1rem; color:var(--primary); font-weight:bold; margin-top:0.5rem; border-top:1px solid var(--border-color); padding-top:0.5rem;"><span>Genel Toplam</span><span>${window.paraBicimle(ozetSnapshot.genelToplam)}</span></div>
+                        </div>
+                    </div>
+
+                    <a href="index.html" class="btn">Alışverişe Devam Et</a>
+                </div>
+            `;
+        }
+
+        document.addEventListener('DOMContentLoaded', kontrolEtVeYukle);
+    </script>
+</body>
+</html>

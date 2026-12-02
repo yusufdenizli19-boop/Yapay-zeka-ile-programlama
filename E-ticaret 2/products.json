@@ -1,0 +1,138 @@
+[
+  {
+    "id": 1,
+    "ad": "Enucuzpc Apex X1 Oyuncu Bilgisayari",
+    "kategori": "Bilgisayarlar",
+    "fiyat": 24500,
+    "eski_fiyat": 29000,
+    "stok": 12,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/121212/00FF66?text=Apex+X1",
+    "kisa_aciklama": "Guclu islemci ve yeni nesil ekran karti ile oyunlarda sinirlari zorlayin.",
+    "ozellikler": [
+      "Intel Core i5 13400F Islemci",
+      "NVIDIA RTX 4060 8GB Ekran Karti",
+      "16GB DDR5 5600MHz RAM",
+      "512GB NVMe M.2 SSD"
+    ]
+  },
+  {
+    "id": 2,
+    "ad": "Enucuzpc Cyber Pro Gaming Laptop",
+    "kategori": "Bilgisayarlar",
+    "fiyat": 32999,
+    "eski_fiyat": 36999,
+    "stok": 4,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/121212/00FF66?text=Cyber+Pro",
+    "kisa_aciklama": "Tasarlanabilir RGB aydinlatmali, yuksek performansli tasinabilir oyun canavari.",
+    "ozellikler": [
+      "AMD Ryzen 7 7840HS",
+      "RTX 4070 8GB",
+      "32GB RAM ve 1TB SSD",
+      "16 inc 165Hz IPS Ekran"
+    ]
+  },
+  {
+    "id": 3,
+    "ad": "Enucuzpc Stealth Mekanik Klavye",
+    "kategori": "Ekipmanlar",
+    "fiyat": 1450,
+    "eski_fiyat": 1800,
+    "stok": 25,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/121212/00FF66?text=Stealth+Klavye",
+    "kisa_aciklama": "Yesil arka plan aydinlatmali, mekanik red switch sessiz ve hizli tus takimi.",
+    "ozellikler": [
+      "Hot-swap Red Switch",
+      "RGB Yesil LED Aydinlatma",
+      "Orgu Tip C Kablo",
+      "Aluminyum Govde"
+    ]
+  },
+  {
+    "id": 4,
+    "ad": "Enucuzpc Shadow RGB Oyuncu Faresi",
+    "kategori": "Ekipmanlar",
+    "fiyat": 750,
+    "eski_fiyat": 950,
+    "stok": 2,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/121212/00FF66?text=Shadow+Mouse",
+    "kisa_aciklama": "Ergonomik tasarim, yuksek DPI hassasiyeti ve oyunculara ozel yazilim destegi.",
+    "ozellikler": [
+      "16000 DPI Optik Sensor",
+      "7 Programlanabilir Tus",
+      "Ergonomik Sag El Tasarimi",
+      "Ultra Hafif Kablo"
+    ]
+  },
+  {
+    "id": 5,
+    "ad": "Enucuzpc Sonic 7.1 Kulaklik",
+    "kategori": "Ekipmanlar",
+    "fiyat": 1250,
+    "eski_fiyat": 1500,
+    "stok": 15,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/121212/00FF66?text=Sonic+Kulaklik",
+    "kisa_aciklama": "7.1 Cevresel ses teknolojisi ile rakiplerinizin adim seslerini aninda duyun.",
+    "ozellikler": [
+      "7.1 Surround Ses",
+      "Gurultu Engelleyici Mikrofon",
+      "Yumusak Hafif Kulak Yastiklari",
+      "USB ve 3.5mm Baglanti"
+    ]
+  },
+  {
+    "id": 6,
+    "ad": "Enucuzpc Matrix 27 inc 165Hz Monitor",
+    "kategori": "Monitorler",
+    "fiyat": 5999,
+    "eski_fiyat": 6999,
+    "stok": 8,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/121212/00FF66?text=Matrix+Monitor",
+    "kisa_aciklama": "1ms tepki suresi ve IPS panel ile gercekci renkler ve akici oyun deneyimi.",
+    "ozellikler": [
+      "27 inc QHD IPS Panel",
+      "165Hz Yenileme Hizi",
+      "1ms MPRT Tepki Suresi",
+      "FreeSync ve G-Sync Destegi"
+    ]
+  },
+  {
+    "id": 7,
+    "ad": "Enucuzpc Titan Oyuncu Koltugu",
+    "kategori": "Mobilya",
+    "fiyat": 4500,
+    "eski_fiyat": 5200,
+    "stok": 3,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/121212/00FF66?text=Titan+Koltuk",
+    "kisa_aciklama": "Uzun soluklu oyun maratonlarinda maksimum konfor saglayan ergonomik koltuk.",
+    "ozellikler": [
+      "Yuksekligi Ayarlanabilir Kolcak",
+      "180 Derece Yatan Sirt Mekanizmasi",
+      "Bel ve Boyun Yastigi",
+      "Dayanikli Celik Iskelet"
+    ]
+  },
+  {
+    "id": 8,
+    "ad": "Enucuzpc Neon XL Mousepad",
+    "kategori": "Ekipmanlar",
+    "fiyat": 350,
+    "eski_fiyat": 450,
+    "stok": 30,
+    "puan": 4.4,
+    "gorsel": "https://placehold.co/600x400/121212/00FF66?text=Neon+Mousepad",
+    "kisa_aciklama": "Su gecirmez yuzey, kaymaz taban ve genis boyutlariyla masa ustu hakimiyeti.",
+    "ozellikler": [
+      "900x400x4 mm Boyut",
+      "Kaymaz Kaucuk Taban",
+      "Dikisli Kenarlar",
+      "Hiz Odakli Kumas Yuzey"
+    ]
+  }
+]
