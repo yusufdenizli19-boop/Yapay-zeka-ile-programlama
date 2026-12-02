@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İletişim - Enucuzpc</title>
+    <style>
+        :root {
+            --bg-main: #121212;
+            --bg-card: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-muted: #aaaaaa;
+            --primary: #00FF66;
+            --primary-hover: #00cc52;
+            --accent-red: #ff4d4d;
+            --border-color: #333333;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+        header {
+            background-color: var(--bg-card);
+            border-bottom: 2px solid var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+        .sepet-link {
+            background-color: var(--primary);
+            color: var(--bg-main) !important;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+        .info-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .info-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        .info-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+        @media(min-width: 900px) {
+            .content-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .section-title {
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        /* SSS Akordeon */
+        .accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .accordion-item {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .accordion-header {
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            padding: 1rem;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .accordion-header:hover {
+            color: var(--primary);
+        }
+        .accordion-content {
+            padding: 0 1rem 1rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            display: none;
+        }
+        .accordion-item.active .accordion-content {
+            display: block;
+        }
+        /* İletişim Formu */
+        .contact-form {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 2rem;
+        }
+        .form-group {
+            margin-bottom: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .form-group label {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+        .form-control {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 0.75rem;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+        }
+        .form-control:focus {
+            border-color: var(--primary);
+        }
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .error-message {
+            color: var(--accent-red);
+            font-size: 0.8rem;
+            display: none;
+        }
+        .btn {
+            background-color: var(--primary);
+            color: var(--bg-main);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            transition: background-color 0.2s;
+        }
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+        .success-box {
+            background-color: rgba(0, 255, 102, 0.1);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 1.5rem;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+            margin-bottom: 1rem;
+        }
+        footer {
+            background-color: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">⚡ Enucuzpc</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="contact.html" class="active">İletişim</a></li>
+                <li><a href="#" class="sepet-link">🛒 Sepetim (<span id="sepet-sayac">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="info-cards">
+            <div class="info-card">
+                <h3>📦 Hızlı Kargo</h3>
+                <p>24 saat içerisinde güvenli ve özenle paketlenmiş kargolama hizmeti.</p>
+            </div>
+            <div class="info-card">
+                <h3>🛡️ Garanti Güvencesi</h3>
+                <p>Tüm bilgisayar ve bileşenlerinde resmi distribütör garantisi.</p>
+            </div>
+            <div class="info-card">
+                <h3>💬 Uzman Destek</h3>
+                <p>Satış öncesi ve sonrası teknik ekip desteği ile daima yanınızdayız.</p>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <!-- SSS Bölümü -->
+            <div>
+                <h2 class="section-title">Sıkça Sorulan Sorular</h2>
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header" aria-expanded="false">
+                            Siparişlerim ne zaman kargoya verilir? <span>+</span>
+                        </button>
+                        <div class="accordion-content">
+                            Hafta içi saat 16:00'ya kadar verilen siparişler aynı gün kargoya teslim edilmektedir.
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header" aria-expanded="false">
+                            Hazır sistemlerde montaj dahil mi? <span>+</span>
+                        </button>
+                        <div class="accordion-content">
+                            Evet, sitemizden alacağınız tüm hazır bilgisayar sistemleri uzman ekibimiz tarafından test edilip montajlı olarak gönderilir.
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header" aria-expanded="false">
+                            İade ve değişim koşulları nelerdir? <span>+</span>
+                        </button>
+                        <div class="accordion-content">
+                            Ambalajı açılmamış ve kullanılmamış ürünleri 14 gün içerisinde kosulsuz iade edebilirsiniz.
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header" aria-expanded="false">
+                            Kapıda ödeme seçeneğiniz var mı? <span>+</span>
+                        </button>
+                        <div class="accordion-content">
+                            Güvenli alışveriş altyapımız gereği ödemeler kredi kartı veya havale/EFT ile yapılmaktadır, kapıda ödeme bulunmamaktadır.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- İletişim Formu -->
+            <div>
+                <h2 class="section-title">Bize Ulaşın</h2>
+                <div class="success-box" id="basari-mesaji">Mesajınız başarıyla gönderildi. En kısa sürede size dönüş yapacağız!</div>
+                <form class="contact-form" id="iletisim-formu" novalidate>
+                    <div class="form-group">
+                        <label for="adsoyad">Ad Soyad</label>
+                        <input type="text" id="adsoyad" class="form-control" placeholder="Adınız Soyadınız">
+                        <span class="error-message" id="err-adsoyad">Ad Soyad alanı boş bırakılamaz.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="eposta">E-posta Adresi</label>
+                        <input type="email" id="eposta" class="form-control" placeholder="ornek@mail.com">
+                        <span class="error-message" id="err-eposta">Geçerli bir e-posta adresi giriniz.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="konu">Konu</label>
+                        <input type="text" id="konu" class="form-control" placeholder="Mesajınızın konusu">
+                        <span class="error-message" id="err-konu">Konu alanı boş bırakılamaz.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="mesaj">Mesaj</label>
+                        <textarea id="mesaj" class="form-control" placeholder="Mesajınızı buraya yazın..."></textarea>
+                        <span class="error-message" id="err-mesaj">Mesaj alanı boş bırakılamaz.</span>
+                    </div>
+                    <button type="submit" class="btn">Gönder</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Enucuzpc. Tüm hakları saklıdır. Bilgisayar ve Donanım Dünyası.</p>
+    </footer>
+
+    <script>
+        function sepetSayaciniGuncelle() {
+            try {
+                const sepet = JSON.parse(localStorage.getItem("sepet")) || [];
+                const toplamAdet = sepet.reduce((toplam, item) => toplam + item.adet, 0);
+                document.getElementById("sepet-sayac").textContent = toplamAdet;
+            } catch (e) {
+                console.error("Sepet okuma hatası:", e);
+            }
+        }
+
+        // SSS Akordeon Mantığı
+        document.querySelectorAll(".accordion-header").forEach(header => {
+            header.addEventListener("click", () => {
+                const item = header.parentElement;
+                const aktifMi = item.classList.contains("active");
+                
+                // Diğerlerini kapat
+                document.querySelectorAll(".accordion-item").forEach(i => {
+                    i.classList.remove("active");
+                    i.querySelector(".accordion-header").setAttribute("aria-expanded", "false");
+                    i.querySelector(".accordion-header span").textContent = "+";
+                });
+
+                if (!aktifMi) {
+                    item.classList.add("active");
+                    header.setAttribute("aria-expanded", "true");
+                    header.querySelector("span").textContent = "-";
+                }
+            });
+        });
+
+        // Form Doğrulama
+        document.getElementById("iletisim-formu").addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const adsoyad = document.getElementById("adsoyad");
+            const eposta = document.getElementById("eposta");
+            const konu = document.getElementById("konu");
+            const mesaj = document.getElementById("mesaj");
+
+            let hataVar = false;
+
+            // Ad Soyad Kontrol
+            if (adsoyad.value.trim() === "") {
+                document.getElementById("err-adsoyad").style.display = "block";
+                hataVar = true;
+            } else {
+                document.getElementById("err-adsoyad").style.display = "none";
+            }
+
+            // E-posta Kontrol (Regex)
+            const epostaRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!epostaRegex.test(eposta.value.trim())) {
+                document.getElementById("err-eposta").style.display = "block";
+                hataVar = true;
+            } else {
+                document.getElementById("err-eposta").style.display = "none";
+            }
+
+            // Konu Kontrol
+            if (konu.value.trim() === "") {
+                document.getElementById("err-konu").style.display = "block";
+                hataVar = true;
+            } else {
+                document.getElementById("err-konu").style.display = "none";
+            }
+
+            // Mesaj Kontrol
+            if (mesaj.value.trim() === "") {
+                document.getElementById("err-mesaj").style.display = "block";
+                hataVar = true;
+            } else {
+                document.getElementById("err-mesaj").style.display = "none";
+            }
+
+            if (!hataVar) {
+                document.getElementById("iletisim-formu").reset();
+                document.getElementById("basari-mesaji").style.display = "block";
+                setTimeout(() => {
+                    document.getElementById("basari-mesaji").style.display = "none";
+                }, 4000);
+            }
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            sepetSayaciniGuncelle();
+        });
+    </script>
+</body>
+</html>
